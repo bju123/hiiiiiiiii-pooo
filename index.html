@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>anonymous 🐰</title>
+
+<!-- Cute font -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Baloo 2', cursive;
+
+    background-color: #fff0f6;
+    background-image:
+      radial-gradient(circle at 20px 20px, #ffd6e8 14px, transparent 15px),
+      radial-gradient(circle at 60px 60px, #ffd6e8 14px, transparent 15px);
+    background-size: 80px 80px;
+  }
+
+  /* Floating rabbits */
+  .rabbit-float {
+    position: absolute;
+    font-size: 30px;
+    animation: floatUp 10s linear infinite;
+    opacity: 0.7;
+  }
+
+  .rabbit-float:nth-child(1) { left: 10%; animation-duration: 12s; }
+  .rabbit-float:nth-child(2) { left: 30%; animation-duration: 9s; }
+  .rabbit-float:nth-child(3) { left: 50%; animation-duration: 11s; }
+  .rabbit-float:nth-child(4) { left: 70%; animation-duration: 8s; }
+  .rabbit-float:nth-child(5) { left: 90%; animation-duration: 13s; }
+
+  @keyframes floatUp {
+    from {
+      bottom: -50px;
+      transform: translateX(0);
+    }
+    to {
+      bottom: 110%;
+      transform: translateX(20px);
+    }
+  }
+
+  .card {
+    background: white;
+    width: 330px;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+
+  .rabbit {
+    font-size: 65px;
+  }
+
+  h2 {
+    color: #ff5c8a;
+  }
+
+  input {
+    width: 90%;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    text-align: center;
+    font-family: 'Baloo 2', cursive;
+  }
+
+  button {
+    margin-top: 12px;
+    width: 95%;
+    padding: 12px;
+    border-radius: 15px;
+    border: none;
+    background: #ff5c8a;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+  }
+
+  .message {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #ff2f6d;
+    min-height: 120px;
+    white-space: pre-line;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Floating rabbits -->
+<div class="rabbit-float">🐰</div>
+<div class="rabbit-float">🐰</div>
+<div class="rabbit-float">🐰</div>
+<div class="rabbit-float">🐰</div>
+<div class="rabbit-float">🐰</div>
+
+<div class="card">
+  <div class="rabbit">🐰</div>
+  <h2>Type Your Name 💕</h2>
+
+  <input type="text" id="name" placeholder="Your name">
+  <button onclick="typeMessage()">Submit</button>
+
+  <div class="message" id="output"></div>
+</div>
+
+<script>
+function typeMessage() {
+  var name = document.getElementById("name").value.trim();
+  if (name === "") {
+    alert("Please type your name 🐰");
+    return;
+  }
+
+  var text =
+    "Hi " + name + " 💖\n" +
+    
+    
+   
+   
+   
+   
+    "Hello po, Ate Hannah! I have created this anonymous account for me not to recognize so don't be creeped out po, i have good intentions naman po huhu. First of all, we may not know each other po, but since when we started practicing our yell for Foundation Week, I have noticed you po. I was undeniably mesmerized by your goddess beauty from your hair to toe. (may pitik ka te). When I first saw you po, I was admittedly intimidated because of how you looked and how you spoke to us and it was calmly cool. However, I also saw how hands-on you were in handling us from yell to props the whole Foundation week. Honestly, I really admire and appreciate you po and have looked up to you ever since—not just because of that moment, but because of the kind of person I believe you are in real life. ‎ I hope to get to know you better po, Ate Hannah! Keep being intimidating, but with the purest heart, because I know you have that, Ate Mayor, hehe. Hope to see you around the campus po, ate, or sa hallway nalang HAHHAHAHA ^^\n" +
+    "Merry Christmas po and Happy Holiday's, ate Hannah!! ^°^ 🐰💗";
+
+  var output = document.getElementById("output");
+  output.textContent = "";
+  var i = 0;
+  var speed = 50;
+
+  var typing = setInterval(function () {
+    if (i < text.length) {
+      output.textContent += text.charAt(i);
+      i++;
+    } else {
+      clearInterval(typing);
+    }
+  }, speed);
+}
+</script>
+
+</body>
+</html>
